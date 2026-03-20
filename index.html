@@ -25,8 +25,46 @@
 <body class="bg-gray-100 text-gray-900 overflow-hidden h-screen flex flex-col">
     <div class="flex flex-col h-full max-w-md mx-auto bg-white shadow-2xl overflow-hidden" style="max-height: 100vh; border-radius: 0;">
         
+        <!-- WELCOME SPLASH SCREEN -->
+        <div id="splash-screen" class="flex flex-col h-full">
+            <div class="outlook-blue text-white px-4 py-6 flex flex-col gap-2 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-bell text-xl"></i>
+                        <div class="flex flex-col">
+                            <span class="font-semibold text-lg tracking-tight opacity-90">Mailbox Cleanup</span>
+                            <span class="text-xs block -mt-1 opacity-75">Email Phishing Training</span>
+                        </div>
+                    </div>
+                    <div class="w-9 h-9 bg-white/15 rounded-2xl flex items-center justify-center text-white font-bold shadow">
+                        <i class="fa-solid fa-shield-halved text-base"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex-1 bg-white px-6 py-10 flex flex-col justify-center">
+                <h1 class="text-3xl font-bold text-gray-900 tracking-tight leading-tight text-center">Mailbox Cleanup</h1>
+                <p class="text-sm text-gray-500 mt-2 text-center font-semibold">Email Phishing Training</p>
+
+                <div class="mt-8 text-sm text-gray-700 leading-relaxed space-y-3">
+                    <p>You have 10 new emails in your mailbox!</p>
+                    <p>Check them carefully and choose to either keep or delete.</p>
+                    <p>
+                        Tap on the sender email and any special content such as links or attachments for important
+                        details that will help you choose
+                    </p>
+                </div>
+
+                <div class="mt-10 flex justify-center">
+                    <button onclick="startTraining()" class="w-44 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white font-semibold py-4 rounded-2xl shadow-lg transition-all">
+                        start
+                    </button>
+                </div>
+            </div>
+        </div>
+        
         <!-- INBOX SCREEN -->
-        <div id="inbox-screen" class="flex flex-col h-full">
+        <div id="inbox-screen" class="flex flex-col h-full hidden">
             <div class="outlook-blue text-white px-4 py-3 flex items-center justify-between shadow-sm">
                 <div class="flex items-center gap-3">
                     <i class="fa-solid fa-bars text-xl"></i>
@@ -374,8 +412,20 @@
             document.getElementById('score-screen').classList.add('hidden');
         }
 
-        function initializeApp() {
+        function startTraining() {
             startNewSession();
+            document.getElementById('splash-screen').classList.add('hidden');
+            document.getElementById('email-screen').classList.add('hidden');
+            document.getElementById('inbox-screen').classList.remove('hidden');
+            document.getElementById('score-screen').classList.add('hidden');
+        }
+
+        function initializeApp() {
+            // Show the welcome splash first; training starts only after user clicks "start".
+            document.getElementById('splash-screen').classList.remove('hidden');
+            document.getElementById('inbox-screen').classList.add('hidden');
+            document.getElementById('email-screen').classList.add('hidden');
+            document.getElementById('score-screen').classList.add('hidden');
             
             document.addEventListener('keydown', function(e) {
                 if (e.key === "Escape") {
