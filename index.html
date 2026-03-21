@@ -42,23 +42,51 @@
                 </div>
             </div>
 
-            <div class="flex-1 bg-white px-6 py-10 flex flex-col justify-center">
-                <h1 class="text-3xl font-bold text-gray-900 tracking-tight leading-tight text-center">Mailbox Cleanup</h1>
-                <p class="text-sm text-gray-500 mt-2 text-center font-semibold">Email Phishing Training</p>
+            <div class="flex-1 bg-gradient-to-b from-white via-slate-50/80 to-slate-100/60 min-h-0 flex flex-col">
+                <!-- Main block: vertically centered; logo is outside this flex-1 so button spacing vs. text is unchanged -->
+                <div class="flex-1 flex flex-col justify-center items-center px-6 py-10">
+                    <div class="w-full max-w-sm text-center">
+                        <div class="inline-flex items-center justify-center rounded-full bg-blue-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-blue-700 ring-1 ring-blue-100/80">
+                            Phishing awareness
+                        </div>
+                        <h1 class="mt-5 text-4xl font-extrabold tracking-tight leading-[1.1] bg-gradient-to-br from-slate-900 via-blue-900 to-blue-600 bg-clip-text text-transparent">
+                            Mailbox Cleanup
+                        </h1>
+                        <p class="mt-3 text-base font-semibold text-slate-600 tracking-wide">
+                            Email Phishing Training
+                        </p>
+                        <div class="mx-auto mt-2 h-1 w-16 rounded-full bg-gradient-to-r from-blue-500 via-emerald-400 to-blue-500 opacity-90"></div>
 
-                <div class="mt-8 text-sm text-gray-700 leading-relaxed space-y-3">
-                    <p>You have 10 new emails in your mailbox!</p>
-                    <p>Check them carefully and choose to either keep or delete.</p>
-                    <p>
-                        Tap on the sender email and any special content such as links or attachments for important
-                        details that will help you choose
-                    </p>
+                        <div class="mt-8 rounded-2xl border border-slate-200/80 bg-white/90 px-5 py-6 text-sm text-slate-700 shadow-sm shadow-slate-200/50 ring-1 ring-slate-100">
+                            <p class="leading-relaxed">
+                                You have <span class="font-semibold text-slate-900">10 new emails</span> in your mailbox!
+                            </p>
+                            <p class="mt-4 leading-relaxed">
+                                Check them carefully and choose to either <span class="font-medium text-emerald-700">keep</span> or <span class="font-medium text-red-600">delete</span>.
+                            </p>
+                            <p class="mt-4 text-slate-600 leading-relaxed">
+                                Tap on the sender email and any special content such as links or attachments for important details that will help you choose.
+                            </p>
+                        </div>
+
+                        <div class="mt-10 flex justify-center">
+                            <button type="button" onclick="startTraining()" class="w-44 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white font-semibold py-4 rounded-2xl shadow-lg shadow-emerald-500/25 transition-all">
+                                Start Training
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="mt-10 flex justify-center">
-                    <button onclick="startTraining()" class="w-44 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white font-semibold py-4 rounded-2xl shadow-lg transition-all">
-                        start
-                    </button>
+                <div class="flex-shrink-0 flex justify-center px-6 pb-8 pt-2 border-t border-slate-200/60 bg-white/60">
+                    <img
+                        src="https://www.skywavetechnologies.com/wp-content/uploads/2015/12/swt-logo.png"
+                        alt="Skywave Technologies"
+                        class="h-11 w-auto max-w-[200px] object-contain opacity-95"
+                        width="200"
+                        height="44"
+                        loading="lazy"
+                        decoding="async"
+                    />
                 </div>
             </div>
         </div>
@@ -67,7 +95,9 @@
         <div id="inbox-screen" class="flex flex-col h-full hidden">
             <div class="outlook-blue text-white px-4 py-3 flex items-center justify-between shadow-sm">
                 <div class="flex items-center gap-3">
-                    <i class="fa-solid fa-bars text-xl"></i>
+                    <button type="button" onclick="showWelcomeBackModal()" class="p-1 -m-1 rounded-lg hover:bg-white/10 active:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80" aria-label="Open menu">
+                        <i class="fa-solid fa-bars text-xl pointer-events-none"></i>
+                    </button>
                     <div>
                         <span class="font-semibold text-lg tracking-tight">Inbox</span>
                         <span class="text-xs block -mt-1 opacity-75">Phishing Training Simulator</span>
@@ -163,6 +193,25 @@
             <div class="p-6" id="detail-modal-content"></div>
             <div class="p-4 border-t flex justify-end">
                 <button onclick="hideDetailModal()" class="px-8 py-3 bg-gray-100 hover:bg-gray-200 rounded-2xl font-medium">Got it</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- WELCOME BACK CONFIRMATION MODAL -->
+    <div onclick="if(event.target.id==='welcome-back-modal-overlay') hideWelcomeBackModal()" id="welcome-back-modal-overlay" class="hidden fixed inset-0 bg-black/60 flex items-end md:items-center justify-center z-[55]">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-white w-full max-w-md rounded-t-3xl md:rounded-3xl shadow-2xl overflow-hidden mx-4 mb-0 md:mb-0">
+            <div class="p-6 pt-7">
+                <p class="text-gray-800 text-[15px] leading-relaxed text-center">
+                    Are you sure you want to go back to the welcome screen? Your progress will be lost
+                </p>
+            </div>
+            <div class="p-4 border-t flex flex-col sm:flex-row gap-3">
+                <button type="button" onclick="goBackToWelcomeScreen()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-2xl active:scale-[0.98] transition">
+                    Yes, go back
+                </button>
+                <button type="button" onclick="hideWelcomeBackModal()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-900 font-semibold py-3.5 rounded-2xl active:scale-[0.98] transition">
+                    No, stay here
+                </button>
             </div>
         </div>
     </div>
@@ -412,6 +461,37 @@
             document.getElementById('score-screen').classList.add('hidden');
         }
 
+        function showWelcomeBackModal() {
+            const overlay = document.getElementById('welcome-back-modal-overlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+        }
+
+        function hideWelcomeBackModal() {
+            const overlay = document.getElementById('welcome-back-modal-overlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        }
+
+        function clearSessionProgress() {
+            sessionEmails = [];
+            processedEmails = {};
+            currentEmail = null;
+            document.getElementById('email-list').innerHTML = '';
+            document.getElementById('progress-text').textContent = '0 of 10 completed';
+        }
+
+        function goBackToWelcomeScreen() {
+            hideWelcomeBackModal();
+            hideSenderModal();
+            hideDetailModal();
+            clearSessionProgress();
+            document.getElementById('email-screen').classList.add('hidden');
+            document.getElementById('inbox-screen').classList.add('hidden');
+            document.getElementById('score-screen').classList.add('hidden');
+            document.getElementById('splash-screen').classList.remove('hidden');
+        }
+
         function startTraining() {
             startNewSession();
             document.getElementById('splash-screen').classList.add('hidden');
@@ -429,9 +509,11 @@
             
             document.addEventListener('keydown', function(e) {
                 if (e.key === "Escape") {
+                    const welcomeBackModal = document.getElementById('welcome-back-modal-overlay');
                     const senderModal = document.getElementById('sender-modal-overlay');
                     const detailModal = document.getElementById('detail-modal-overlay');
-                    if (!senderModal.classList.contains('hidden')) hideSenderModal();
+                    if (!welcomeBackModal.classList.contains('hidden')) hideWelcomeBackModal();
+                    else if (!senderModal.classList.contains('hidden')) hideSenderModal();
                     else if (!detailModal.classList.contains('hidden')) hideDetailModal();
                     else if (!document.getElementById('email-screen').classList.contains('hidden')) closeEmailView();
                 }
