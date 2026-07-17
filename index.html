@@ -1,528 +1,157 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Outlook • Phishing Training</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600&amp;display=swap');
-        
-        body { font-family: 'Segoe UI', system-ui, sans-serif; }
-        .outlook-blue { background-color: #0078d4; }
-        .email-row { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
-        .email-row:hover { background-color: #f3f4f6; }
-        .modal { animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
-        @keyframes modalPop { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-        .watermark { position: absolute; right: 12px; top: 12px; transform: rotate(12deg); font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 9999px; opacity: 0.9; pointer-events: none; }
-        .body-content p { margin-bottom: 12px; line-height: 1.5; }
-        .interactive { color: #0078d4; text-decoration: underline; cursor: pointer; }
-        .attachment-card { border: 1px solid #e5e7eb; transition: all 0.2s; }
-        .attachment-card:hover { border-color: #0078d4; background-color: #f8fafc; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Outlook • Mailbox Cleanup</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-gray-100 text-gray-900 overflow-hidden h-screen flex flex-col">
-    <div class="flex flex-col h-full max-w-md mx-auto bg-white shadow-2xl overflow-hidden" style="max-height: 100vh; border-radius: 0;">
-        
-        <!-- WELCOME SPLASH SCREEN -->
-        <div id="splash-screen" class="flex flex-col h-full">
-            <div class="outlook-blue text-white px-4 py-6 flex flex-col gap-2 shadow-sm">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                        <i class="fa-solid fa-bell text-xl"></i>
-                        <div class="flex flex-col">
-                            <span class="font-semibold text-lg tracking-tight opacity-90">Mailbox Cleanup</span>
-                            <span class="text-xs block -mt-1 opacity-75">Email Phishing Training</span>
-                        </div>
-                    </div>
-                    <div class="w-9 h-9 bg-white/15 rounded-2xl flex items-center justify-center text-white font-bold shadow">
-                        <i class="fa-solid fa-shield-halved text-base"></i>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex-1 bg-gradient-to-b from-white via-slate-50/80 to-slate-100/60 min-h-0 flex flex-col">
-                <!-- Main block: vertically centered; logo is outside this flex-1 so button spacing vs. text is unchanged -->
-                <div class="flex-1 flex flex-col justify-center items-center px-6 py-10">
-                    <div class="w-full max-w-sm text-center">
-                        <div class="inline-flex items-center justify-center rounded-full bg-blue-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-blue-700 ring-1 ring-blue-100/80">
-                            Phishing awareness
-                        </div>
-                        <h1 class="mt-5 text-4xl font-extrabold tracking-tight leading-[1.1] bg-gradient-to-br from-slate-900 via-blue-900 to-blue-600 bg-clip-text text-transparent">
-                            Mailbox Cleanup
-                        </h1>
-                        <p class="mt-3 text-base font-semibold text-slate-600 tracking-wide">
-                            Email Phishing Training
-                        </p>
-                        <div class="mx-auto mt-2 h-1 w-16 rounded-full bg-gradient-to-r from-blue-500 via-emerald-400 to-blue-500 opacity-90"></div>
-
-                        <div class="mt-8 rounded-2xl border border-slate-200/80 bg-white/90 px-5 py-6 text-sm text-slate-700 shadow-sm shadow-slate-200/50 ring-1 ring-slate-100">
-                            <p class="leading-relaxed">
-                                You have <span class="font-semibold text-slate-900">10 new emails</span> in your mailbox!
-                            </p>
-                            <p class="mt-4 leading-relaxed">
-                                Check them carefully and choose to either <span class="font-medium text-emerald-700">keep</span> or <span class="font-medium text-red-600">delete</span>.
-                            </p>
-                            <p class="mt-4 text-slate-600 leading-relaxed">
-                                Tap on the sender email and any special content such as links or attachments for important details that will help you choose.
-                            </p>
-                        </div>
-
-                        <div class="mt-10 flex justify-center">
-                            <button type="button" onclick="startTraining()" class="w-44 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white font-semibold py-4 rounded-2xl shadow-lg shadow-emerald-500/25 transition-all">
-                                Start Training
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="flex-shrink-0 flex justify-center px-6 pb-8 pt-2 border-t border-slate-200/60 bg-white/60">
-                    <img
-                        src="https://www.skywavetechnologies.com/wp-content/uploads/2015/12/swt-logo.png"
-                        alt="Skywave Technologies"
-                        class="h-11 w-auto max-w-[200px] object-contain opacity-95"
-                        width="200"
-                        height="44"
-                        loading="lazy"
-                        decoding="async"
-                    />
-                </div>
-            </div>
+<body>
+  <div class="phone-shell">
+    <!-- SPLASH -->
+    <div id="splash-screen" class="screen">
+      <div class="splash-header">
+        <div class="splash-badge"><i class="fa-solid fa-graduation-cap"></i> Practice / Training</div>
+        <div style="margin-top:10px;font-size:15px;font-weight:600;opacity:0.95;">Mailbox Cleanup</div>
+      </div>
+      <div class="splash-body">
+        <h1>Outlook practice mailbox</h1>
+        <p class="tagline">A safe simulation — nothing you tap leaves this trainer.</p>
+        <div class="splash-card">
+          You have <strong>10 new emails</strong>. Open each one, inspect the sender, links, and attachments, then choose <strong>Keep</strong> or <strong>Delete</strong>.
         </div>
-        
-        <!-- INBOX SCREEN -->
-        <div id="inbox-screen" class="flex flex-col h-full hidden">
-            <div class="outlook-blue text-white px-4 py-3 flex items-center justify-between shadow-sm">
-                <div class="flex items-center gap-3">
-                    <button type="button" onclick="showWelcomeBackModal()" class="p-1 -m-1 rounded-lg hover:bg-white/10 active:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80" aria-label="Open menu">
-                        <i class="fa-solid fa-bars text-xl pointer-events-none"></i>
-                    </button>
-                    <div>
-                        <span class="font-semibold text-lg tracking-tight">Inbox</span>
-                        <span class="text-xs block -mt-1 opacity-75">Phishing Training Simulator</span>
-                    </div>
-                </div>
-                <div class="flex items-center gap-4">
-                    <i class="fa-solid fa-magnifying-glass text-xl"></i>
-                    <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-blue-600 font-bold shadow">PT</div>
-                </div>
-            </div>
-            
-            <div class="bg-white border-b px-4 py-2 flex items-center justify-between text-xs text-gray-500">
-                <div id="progress-text" class="font-medium">0 of 10 completed</div>
-                <div onclick="restartTraining()" class="flex items-center gap-1 text-blue-600 cursor-pointer hover:underline">
-                    <i class="fa-solid fa-rotate text-xs"></i>
-                    <span class="text-xs">New Session</span>
-                </div>
-            </div>
-            
-            <div id="email-list" class="flex-1 overflow-y-auto bg-white"></div>
-            
-            <div class="bg-white border-t flex items-center justify-around py-2 text-xs text-gray-500">
-                <div class="flex flex-col items-center text-blue-600"><i class="fa-solid fa-inbox text-xl"></i><span class="mt-0.5">Mail</span></div>
-                <div class="flex flex-col items-center"><i class="fa-solid fa-calendar text-xl"></i><span class="mt-0.5">Calendar</span></div>
-                <div class="flex flex-col items-center"><i class="fa-solid fa-people-group text-xl"></i><span class="mt-0.5">People</span></div>
-                <div class="flex flex-col items-center"><i class="fa-solid fa-briefcase text-xl"></i><span class="mt-0.5">Tasks</span></div>
-            </div>
-        </div>
-        
-        <!-- EMAIL VIEW SCREEN -->
-        <div id="email-screen" class="flex flex-col h-full hidden">
-            <div class="bg-white border-b flex items-center px-4 py-3 gap-3">
-                <button onclick="closeEmailView()" class="text-blue-600 flex items-center gap-1 text-lg"><i class="fa-solid fa-chevron-left"></i></button>
-                <div class="flex-1"><div class="font-semibold text-sm">Inbox</div></div>
-                <div class="flex gap-5 text-xl text-gray-400"><i class="fa-solid fa-reply"></i><i class="fa-solid fa-trash"></i></div>
-            </div>
-            
-            <div onclick="showSenderModal()" id="sender-card" class="bg-white border-b px-4 py-4 flex items-center gap-3 cursor-pointer hover:bg-gray-50 active:bg-gray-100">
-                <div id="sender-avatar" class="w-11 h-11 rounded-full flex items-center justify-center text-white font-bold text-2xl shadow-md"></div>
-                <div class="flex-1 min-w-0">
-                    <div id="sender-display" class="font-semibold text-base leading-tight"></div>
-                    <div id="sender-subtitle" class="text-gray-500 text-sm truncate">to me</div>
-                </div>
-                <div class="text-xs text-gray-400 flex items-center gap-1"><span id="email-time"></span><i class="fa-solid fa-chevron-down text-xs"></i></div>
-            </div>
-            
-            <div class="flex-1 overflow-y-auto bg-white px-4 py-5">
-                <div id="email-subject" class="font-semibold text-xl leading-tight mb-5"></div>
-                <div id="email-body" class="body-content text-[15px] text-gray-800 leading-relaxed"></div>
-                <div id="attachments-section" class="mt-8"></div>
-            </div>
-            
-            <div id="action-bar" class="bg-white border-t p-4 flex gap-3">
-                <button onclick="makeDecision('keep')" class="flex-1 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white font-semibold py-4 rounded-2xl flex items-center justify-center gap-2 shadow-lg transition-all"><i class="fa-solid fa-check"></i><span>KEEP</span></button>
-                <button onclick="makeDecision('delete')" class="flex-1 bg-red-500 hover:bg-red-600 active:bg-red-700 text-white font-semibold py-4 rounded-2xl flex items-center justify-center gap-2 shadow-lg transition-all"><i class="fa-solid fa-trash"></i><span>DELETE</span></button>
-            </div>
-            
-            <div id="processed-banner" class="hidden px-4 py-3 bg-amber-100 text-amber-800 text-sm flex items-center gap-2"></div>
-        </div>
+        <button type="button" class="btn-primary" onclick="startTraining()">Start practice</button>
+      </div>
+      <div class="splash-footer">
+        <img src="https://www.skywavetechnologies.com/wp-content/uploads/2015/12/swt-logo.png" alt="Skywave Technologies" width="200" height="44" loading="lazy">
+      </div>
     </div>
-    
-    <!-- SENDER MODAL -->
-    <div onclick="if(event.target.id==='sender-modal-overlay') hideSenderModal()" id="sender-modal-overlay" class="hidden fixed inset-0 bg-black/60 flex items-end md:items-center justify-center z-50">
-        <div onclick="event.stopImmediatePropagation()" class="modal bg-white w-full max-w-md rounded-t-3xl md:rounded-3xl shadow-2xl overflow-hidden">
-            <div class="px-6 py-5 border-b flex items-center justify-between">
-                <div class="font-semibold text-lg">Sender Information</div>
-                <button onclick="hideSenderModal()" class="text-gray-400 text-3xl leading-none">×</button>
-            </div>
-            <div class="p-6">
-                <div class="flex gap-4">
-                    <div id="modal-avatar" class="w-16 h-16 rounded-2xl flex-shrink-0 flex items-center justify-center text-white text-4xl font-bold shadow"></div>
-                    <div class="flex-1">
-                        <div id="modal-sender-name" class="font-semibold text-2xl"></div>
-                        <div id="modal-full-email" class="text-blue-600 font-medium mt-1 break-all"></div>
-                        <div class="mt-6 text-xs text-gray-500">This is the real email address behind the name.</div>
-                        <div class="mt-2 text-xs bg-gray-100 p-3 rounded-xl text-gray-600">Tip: Always check the full email address. Phishing emails often use look-alike domains.</div>
-                    </div>
-                </div>
-            </div>
-            <div class="p-4 border-t flex justify-end">
-                <button onclick="hideSenderModal()" class="px-8 py-3 bg-gray-100 hover:bg-gray-200 rounded-2xl font-medium">Close</button>
-            </div>
-        </div>
+
+    <!-- INBOX -->
+    <div id="inbox-screen" class="screen hidden">
+      <div class="app-header">
+        <button type="button" class="icon-btn" onclick="showWelcomeBackModal()" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+        <h1>Inbox</h1>
+        <div class="avatar-sm">PT</div>
+      </div>
+      <div class="progress-bar">
+        <span id="progress-text">0 of 10 completed</span>
+        <button type="button" onclick="restartTraining()"><i class="fa-solid fa-rotate"></i> New session</button>
+      </div>
+      <div id="email-list"></div>
+      <div class="bottom-nav">
+        <div class="nav-item active"><i class="fa-solid fa-inbox"></i><span>Mail</span></div>
+        <div class="nav-item"><i class="fa-solid fa-calendar"></i><span>Calendar</span></div>
+        <div class="nav-item"><i class="fa-solid fa-people-group"></i><span>People</span></div>
+        <div class="nav-item"><i class="fa-solid fa-folder"></i><span>Files</span></div>
+      </div>
+      <div class="training-watermark">Training</div>
     </div>
-    
-    <!-- DETAIL MODAL -->
-    <div onclick="if(event.target.id==='detail-modal-overlay') hideDetailModal()" id="detail-modal-overlay" class="hidden fixed inset-0 bg-black/60 flex items-end md:items-center justify-center z-50">
-        <div onclick="event.stopImmediatePropagation()" class="modal bg-white w-full max-w-md rounded-t-3xl md:rounded-3xl shadow-2xl">
-            <div class="px-6 py-5 border-b flex items-center justify-between">
-                <div id="detail-modal-title" class="font-semibold text-lg"></div>
-                <button onclick="hideDetailModal()" class="text-gray-400 text-3xl leading-none">×</button>
-            </div>
-            <div class="p-6" id="detail-modal-content"></div>
-            <div class="p-4 border-t flex justify-end">
-                <button onclick="hideDetailModal()" class="px-8 py-3 bg-gray-100 hover:bg-gray-200 rounded-2xl font-medium">Got it</button>
-            </div>
+
+    <!-- EMAIL -->
+    <div id="email-screen" class="screen hidden">
+      <div class="read-header">
+        <button type="button" class="icon-btn" style="color:var(--outlook-blue)" onclick="closeEmailView()" aria-label="Back"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="title">Inbox</div>
+        <span class="icon-btn ghost" aria-hidden="true"><i class="fa-solid fa-reply"></i></span>
+      </div>
+      <div class="sender-row" onclick="showSenderSheet()" role="button" tabindex="0">
+        <div id="sender-avatar" class="sender-avatar"></div>
+        <div class="sender-meta">
+          <div id="sender-display" class="sender-name"></div>
+          <div class="sender-to">to me · tap for details</div>
         </div>
+        <div class="sender-time"><span id="email-time"></span><i class="fa-solid fa-chevron-down" style="font-size:10px"></i></div>
+      </div>
+      <div class="read-body">
+        <h2 id="email-subject"></h2>
+        <div id="email-body" class="body-content"></div>
+        <div id="chips-section" class="chips-section"></div>
+      </div>
+      <div id="action-bar" class="action-bar">
+        <button type="button" class="btn-keep" onclick="makeDecision('keep')"><i class="fa-solid fa-check"></i> Keep</button>
+        <button type="button" class="btn-delete" onclick="makeDecision('delete')"><i class="fa-solid fa-trash"></i> Delete</button>
+      </div>
+      <div id="processed-banner" class="processed-banner hidden"></div>
     </div>
-    
-    <!-- WELCOME BACK CONFIRMATION MODAL -->
-    <div onclick="if(event.target.id==='welcome-back-modal-overlay') hideWelcomeBackModal()" id="welcome-back-modal-overlay" class="hidden fixed inset-0 bg-black/60 flex items-end md:items-center justify-center z-[55]">
-        <div onclick="event.stopImmediatePropagation()" class="modal bg-white w-full max-w-md rounded-t-3xl md:rounded-3xl shadow-2xl overflow-hidden mx-4 mb-0 md:mb-0">
-            <div class="p-6 pt-7">
-                <p class="text-gray-800 text-[15px] leading-relaxed text-center">
-                    Are you sure you want to go back to the welcome screen? Your progress will be lost
-                </p>
-            </div>
-            <div class="p-4 border-t flex flex-col sm:flex-row gap-3">
-                <button type="button" onclick="goBackToWelcomeScreen()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-2xl active:scale-[0.98] transition">
-                    Yes, go back
-                </button>
-                <button type="button" onclick="hideWelcomeBackModal()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-900 font-semibold py-3.5 rounded-2xl active:scale-[0.98] transition">
-                    No, stay here
-                </button>
-            </div>
+
+    <!-- SCORE -->
+    <div id="score-screen" class="hidden">
+      <div class="score-card">
+        <h2 class="score-title">Session results</h2>
+        <div class="score-number" id="score-number">0/10</div>
+        <div class="score-sub" id="score-message"></div>
+        <div id="missed-review" class="missed-block"></div>
+        <div class="score-actions">
+          <button type="button" class="btn-primary" onclick="restartTraining()">Try again</button>
+          <button type="button" class="btn-secondary" onclick="goBackToWelcomeScreen()">Done</button>
         </div>
+      </div>
     </div>
-    
-    <!-- SCORE SCREEN -->
-    <div id="score-screen" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-[60]">
-        <div class="bg-white max-w-md w-full mx-4 rounded-3xl shadow-2xl overflow-hidden">
-            <div class="pt-8 pb-6 px-8 text-center">
-                <div id="score-emoji" class="text-7xl mb-4">🏆</div>
-                <div class="text-5xl font-bold text-gray-900" id="score-number">8/10</div>
-                <div class="text-xl text-gray-600 mt-1">emails correctly identified</div>
-                <div class="my-8 h-px bg-gray-200"></div>
-                <div id="score-message" class="text-gray-700 text-center leading-relaxed"></div>
-            </div>
-            <div class="bg-gray-50 px-6 py-6 flex gap-3">
-                <button onclick="restartTraining()" class="flex-1 bg-blue-600 text-white font-semibold py-4 rounded-2xl active:scale-95 transition">TRY AGAIN</button>
-                <button onclick="window.location.reload()" class="flex-1 bg-white border border-gray-300 font-semibold py-4 rounded-2xl active:scale-95 transition">CLOSE</button>
-            </div>
-        </div>
+  </div>
+
+  <!-- SENDER SHEET -->
+  <div id="sender-sheet" class="sheet-overlay hidden" onclick="if(event.target===this) hideSenderSheet()">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2>Message details</h2>
+        <button type="button" class="icon-btn" onclick="hideSenderSheet()" aria-label="Close" style="color:var(--text-secondary)">×</button>
+      </div>
+      <div class="sheet-body" id="sender-sheet-body"></div>
+      <div class="sheet-foot">
+        <button type="button" class="btn-secondary" onclick="hideSenderSheet()">Close</button>
+      </div>
     </div>
-    
-    <script>
-        // === EMAIL POOL
-        let allEmails = [
-            {id:1,senderDisplay:"Thai Silk Exporters",senderEmail:"orders@thaisilkexport.co.th",subject:"Your Order #TSX-78492 is Ready for Shipping",preview:"Good news! Your 200 meters of premium Thai silk have been packed and will ship tomorrow from Bangkok.",time:"8:22 AM",isPhishing:false,bodyHTML:`<p>Dear Valued Customer,</p><p>We are happy to confirm that your recent order has been processed and is ready for dispatch from our Bangkok warehouse.</p><p>Expected delivery in Phuket: 5 working days.</p><span class="interactive" data-type="link" data-value="https://thaisilkexport.co.th/track/78492">Track shipment now</span>`,links:[{text:"Track shipment now",fullUrl:"https://thaisilkexport.co.th/track/78492"}],attachments:[]},
-            {id:2,senderDisplay:"Bangkok Revenue Dept",senderEmail:"noreply@revenue-thailand-fake.com",subject:"URGENT: Tax Invoice #TH-2026-3341 Due Today",preview:"Your Q1 2026 tax invoice is overdue. Click to pay immediately or face penalties.",time:"9:05 AM",isPhishing:true,bodyHTML:`<p>Dear Business Partner,</p><p>This is a final notice regarding your outstanding tax obligation in Thailand.</p><p>Please settle immediately to avoid legal action.</p>`,links:[{text:"Pay Tax Now",fullUrl:"https://revenue-thailand-fake.com/pay?ref=3341"}],attachments:[]},
-            {id:3,senderDisplay:"Phuket Resort Group",senderEmail:"bookings@phuketresortgroup.com",subject:"Booking Confirmation - Villa 12, 3 nights in March",preview:"Thank you for choosing us! Your booking is confirmed with full payment received.",time:"10:15 AM",isPhishing:false,bodyHTML:`<p>Krabi, Thailand — March 2026</p><p>Your luxury villa booking is confirmed. We look forward to welcoming you.</p>`,links:[],attachments:[{display:"booking-confirmation.pdf",full:"Phuket_Resort_Booking_Confirmation_Mar2026.pdf"}]},
-            {id:4,senderDisplay:"Thai Airways Cargo",senderEmail:"cargo@thaiairways.com",subject:"Air Waybill Update - Shipment BKK-SIN-987654",preview:"Your cargo has cleared customs and is now on board flight TG-456.",time:"11:40 AM",isPhishing:false,bodyHTML:`<p>Dear Freight Forwarder,</p><p>Your shipment has been loaded. Real-time tracking is available below.</p>`,links:[{text:"View Air Waybill",fullUrl:"https://thaiairways.com/awb/987654"}],attachments:[]},
-            {id:5,senderDisplay:"Krung Thai Bank",senderEmail:"alerts@ktb-security-alert.net",subject:"Security Alert: Unusual Login Detected",preview:"We noticed a login from an unknown device in Chiang Mai. Verify your account now.",time:"12:03 PM",isPhishing:true,bodyHTML:`<p>Dear Customer,</p><p>Protect your account. Please verify your identity immediately.</p>`,links:[{text:"Verify Account",fullUrl:"https://ktb-security-alert.net/verify?session=bad"}],attachments:[]},
-            {id:6,senderDisplay:"Chiang Mai Coffee Suppliers",senderEmail:"invoices@cmcoffee.co.th",subject:"Invoice #CM-2026-112 for March Delivery",preview:"Please find attached your invoice for 500kg of premium Arabica beans.",time:"1:30 PM",isPhishing:false,bodyHTML:`<p>Thank you for your continued partnership.</p><p>Payment due in 14 days. Bank details are included in the attached invoice.</p>`,links:[],attachments:[{display:"invoice.pdf",full:"CMCoffee_Invoice_2026-112.pdf"}]},
-            {id:7,senderDisplay:"Thailand Tourism Board",senderEmail:"promo@tourismthailand.org",subject:"Special Offer: 30% off Pattaya Conference Packages",preview:"Book your corporate event before 31 March and enjoy exclusive rates.",time:"2:45 PM",isPhishing:false,bodyHTML:`<p>Dear Corporate Client,</p><p>We are pleased to offer you special rates for events in Pattaya.</p>`,links:[{text:"View Packages",fullUrl:"https://tourismthailand.org/pattaya-corporate"}],attachments:[]},
-            {id:8,senderDisplay:"Siam Commercial Bank",senderEmail:"scb-support@scb-phish.com",subject:"Account Suspension Warning - Action Required",preview:"Your SCB business account will be suspended in 24 hours unless verified.",time:"3:10 PM",isPhishing:true,bodyHTML:`<p>Dear Valued Client,</p><p>Due to suspicious activity we need you to re-verify your account.</p>`,links:[{text:"Verify Now",fullUrl:"https://scb-phish.com/verify-account"}],attachments:[]},
-            {id:9,senderDisplay:"Ayutthaya Logistics",senderEmail:"support@ayulogistics.co.th",subject:"Delivery Update: Container THA-7781 arrived at Laem Chabang",preview:"Your container has been unloaded. Customs clearance in progress.",time:"4:55 PM",isPhishing:false,bodyHTML:`<p>Good afternoon,</p><p>Your shipment has safely arrived. Please see the attached clearance documents.</p>`,links:[],attachments:[{display:"clearance.pdf",full:"Container_THA-7781_Clearance_Docs.pdf"}]},
-            {id:10,senderDisplay:"Thai Government Lottery",senderEmail:"claims@lottery-gov-th.com",subject:"Congratulations! You won ฿5,000,000 in the Thai Lottery",preview:"Claim your prize before it expires. Click the link below.",time:"5:20 PM",isPhishing:true,bodyHTML:`<p>Dear Lucky Winner,</p><p>Your ticket number matched the grand prize. Claim now!</p>`,links:[{text:"Claim Prize",fullUrl:"https://lottery-gov-th.com/claim?prize=5000000"}],attachments:[]},
-            {id:11,senderDisplay:"Eastern Seaboard Logistics",senderEmail:"ops@esip-logistics.co.th",subject:"Gate Pass Approved - Shipment ESB-77841",preview:"Your factory gate pass for container ESB-77841 has been approved.",time:"7:55 AM",isPhishing:false,bodyHTML:`<p>Dear Partner,</p><p>Your gate pass has been approved. Please present QR code at gate 3.</p>`,links:[{text:"View Gate Pass",fullUrl:"https://esip-logistics.co.th/gatepass/77841"}],attachments:[]},
-            {id:12,senderDisplay:"Thai Customs Authority",senderEmail:"clearance@thai-customs-gov.net",subject:"URGENT: Additional Duty Payment - Container TH-44512",preview:"Your container has been held. Please pay THB 87,450 immediately.",time:"9:12 AM",isPhishing:true,bodyHTML:`<p>Dear Importer,</p><p>Your shipment is held at Laem Chabang due to unpaid duties.</p>`,links:[{text:"Pay Now",fullUrl:"http://thai-customs-gov.net/pay-fake"}],attachments:[]},
-            {id:13,senderDisplay:"Siam Commercial Bank - Corporate",senderEmail:"corporate@scb.co.th",subject:"Monthly Account Statement - March 2026",preview:"Your March 2026 statement is now available.",time:"10:30 AM",isPhishing:false,bodyHTML:`<p>Please find your latest statement attached.</p>`,links:[],attachments:[{display:"statement.pdf",full:"SCB_Statement_Mar2026_Account_XXXX1234.pdf"}]},
-            {id:14,senderDisplay:"TrueMoney Thailand",senderEmail:"security@truemoney-alerts.com",subject:"Large Transaction Detected - Action Required",preview:"A transfer of ฿125,000 was attempted from your wallet.",time:"11:05 AM",isPhishing:true,bodyHTML:`<p>We detected unusual activity. Please verify this transaction.</p>`,links:[{text:"Verify Transaction",fullUrl:"https://truemoney-alerts.com/verify-fake"}],attachments:[]},
-            {id:15,senderDisplay:"Thai Union Procurement",senderEmail:"procurement@thaunion.com",subject:"PO #TU-PO-20260389 - Confirmed",preview:"Your purchase order for tuna cans has been confirmed.",time:"1:40 PM",isPhishing:false,bodyHTML:`<p>Thank you for your order. Delivery scheduled for next week.</p>`,links:[],attachments:[{display:"PO-20260389.pdf",full:"ThaiUnion_PO_20260389.pdf"}]},
-            {id:16,senderDisplay:"Revenue Department",senderEmail:"refund@revenue-thailand-gov.com",subject:"VAT Refund Approved - ฿248,000",preview:"Your VAT refund has been approved. Click to claim.",time:"2:15 PM",isPhishing:true,bodyHTML:`<p>Congratulations! Your refund is ready for processing.</p>`,links:[{text:"Claim VAT Refund",fullUrl:"http://revenue-thailand-gov.com/refund-fake"}],attachments:[]},
-            {id:17,senderDisplay:"Grand Hyatt Erawan",senderEmail:"reservations@hyatt.com",subject:"Confirmed: 3 nights - Executive Suite (March 28-31)",preview:"Your booking at Grand Hyatt Bangkok has been confirmed.",time:"3:50 PM",isPhishing:false,bodyHTML:`<p>We look forward to welcoming you to Bangkok.</p>`,links:[{text:"Manage Booking",fullUrl:"https://hyatt.com/manage-booking/valid"}],attachments:[]},
-            {id:18,senderDisplay:"Kasikorn Bank",senderEmail:"alerts@kbank-security.net",subject:"New Login Detected from Chiang Mai",preview:"We noticed a new login. Please confirm this was you.",time:"4:22 PM",isPhishing:true,bodyHTML:`<p>Security Alert: New device login detected.</p>`,links:[{text:"Review Activity",fullUrl:"https://kbank-security.net/fake-login"}],attachments:[]},
-            {id:19,senderDisplay:"Bangkok Airways Cargo",senderEmail:"cargo@bangkokair.com",subject:"Shipment Status Update - AWB 717-984567",preview:"Your cargo has departed Suvarnabhumi Airport.",time:"5:10 PM",isPhishing:false,bodyHTML:`<p>Your shipment is now en route to Singapore.</p>`,links:[{text:"Track Cargo",fullUrl:"https://bangkokair.com/cargo/track/valid"}],attachments:[]},
-            {id:20,senderDisplay:"Digital Economy Ministry",senderEmail:"grants@digital-economy.go.th",subject:"SME Digital Grant 500,000 THB - Approved",preview:"Congratulations! Your SME Digital Transformation grant has been approved.",time:"6:05 PM",isPhishing:true,bodyHTML:`<p>Please complete final verification to receive funds.</p>`,links:[{text:"Claim Grant",fullUrl:"http://digital-economy.go.th/grant-fake"}],attachments:[]}
-        ];
+  </div>
 
-        let sessionEmails = [];
-        let processedEmails = {};
-        let currentEmail = null;
+  <!-- INSPECT SHEET (links / attachments) -->
+  <div id="inspect-sheet" class="sheet-overlay hidden" onclick="if(event.target===this) hideInspectSheet()">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2 id="inspect-title">Inspect</h2>
+        <button type="button" class="icon-btn" onclick="hideInspectSheet()" aria-label="Close" style="color:var(--text-secondary)">×</button>
+      </div>
+      <div class="sheet-body" id="inspect-body"></div>
+      <div class="sheet-foot">
+        <button type="button" class="btn-secondary" onclick="hideInspectSheet()">Got it</button>
+      </div>
+    </div>
+  </div>
 
-        function shuffle(array) {
-            return array.sort(() => Math.random() - 0.5);
-        }
+  <!-- TEACH-BACK SHEET -->
+  <div id="teach-sheet" class="sheet-overlay hidden" onclick="if(event.target===this) hideTeachSheet()">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2>What to look for</h2>
+        <button type="button" class="icon-btn" onclick="hideTeachSheet()" aria-label="Close" style="color:var(--text-secondary)">×</button>
+      </div>
+      <div class="sheet-body" id="teach-body"></div>
+      <div class="sheet-foot">
+        <button type="button" class="btn-primary" onclick="hideTeachSheet()">Continue</button>
+      </div>
+    </div>
+  </div>
 
-        function startNewSession() {
-            sessionEmails = shuffle([...allEmails]).slice(0, 10);
-            processedEmails = {};
-            renderInbox();
-        }
+  <!-- WELCOME BACK -->
+  <div id="welcome-back-sheet" class="sheet-overlay hidden" onclick="if(event.target===this) hideWelcomeBackModal()">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><h2>Leave session?</h2></div>
+      <div class="sheet-body">
+        <p style="margin:0;font-size:15px;line-height:1.5;color:var(--text-secondary)">Go back to the welcome screen? Your progress in this session will be lost.</p>
+      </div>
+      <div class="sheet-foot" style="display:flex;gap:10px">
+        <button type="button" class="btn-primary" style="flex:1;margin:0" onclick="goBackToWelcomeScreen()">Yes, leave</button>
+        <button type="button" class="btn-secondary" style="flex:1" onclick="hideWelcomeBackModal()">Stay</button>
+      </div>
+    </div>
+  </div>
 
-        function renderInbox() {
-            const container = document.getElementById('email-list');
-            container.innerHTML = '';
-            
-            sessionEmails.forEach(email => {
-                const processed = processedEmails[email.id];
-                const div = document.createElement('div');
-                div.className = `email-row px-4 py-4 border-b flex gap-4 relative cursor-pointer ${processed ? 'opacity-75' : ''}`;
-                div.innerHTML = `
-                    <div class="w-11 h-11 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-2xl flex-shrink-0 flex items-center justify-center text-white font-bold text-2xl shadow-inner">
-                        ${email.senderDisplay[0]}
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex justify-between items-baseline">
-                            <div class="font-semibold text-base truncate">${email.senderDisplay}</div>
-                            <div class="text-xs text-gray-400 whitespace-nowrap ml-3">${email.time}</div>
-                        </div>
-                        <div class="font-medium text-sm text-gray-700 truncate mt-0.5">${email.subject}</div>
-                        <div class="text-xs text-gray-500 line-clamp-1 mt-1">${email.preview}</div>
-                    </div>
-                    ${processed ? `<div class="watermark text-[10px] font-black ${processed.decision === 'keep' ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white'}">${processed.decision.toUpperCase()}</div>` : ''}
-                `;
-                div.onclick = () => openEmail(email);
-                container.appendChild(div);
-            });
-            updateProgress();
-        }
-
-        function updateProgress() {
-            const completed = Object.keys(processedEmails).length;
-            document.getElementById('progress-text').textContent = `${completed} of 10 completed`;
-        }
-
-        function openEmail(email) {
-            currentEmail = email;
-            document.getElementById('inbox-screen').classList.add('hidden');
-            document.getElementById('email-screen').classList.remove('hidden');
-            
-            document.getElementById('sender-display').textContent = email.senderDisplay;
-            document.getElementById('email-time').textContent = email.time;
-            
-            const avatar = document.getElementById('sender-avatar');
-            avatar.style.background = 'linear-gradient(135deg, #0078d4, #00b0f0)';
-            avatar.textContent = email.senderDisplay[0];
-            
-            document.getElementById('email-subject').textContent = email.subject;
-            
-            const bodyEl = document.getElementById('email-body');
-            bodyEl.innerHTML = email.bodyHTML;
-            
-            setTimeout(() => {
-                bodyEl.querySelectorAll('.interactive').forEach(el => {
-                    el.onclick = (e) => {
-                        e.stopImmediatePropagation();
-                        if (el.dataset.type === 'link') {
-                            showDetailModal('Full URL', `
-                                <div class="font-mono text-sm bg-gray-100 p-4 rounded-2xl break-all">${el.dataset.value}</div>
-                                <div class="mt-4 text-xs text-red-600">⚠️ Always hover or tap to see the real destination before clicking any link.</div>
-                            `);
-                        }
-                    };
-                });
-            }, 50);
-            
-            const attachSection = document.getElementById('attachments-section');
-            attachSection.innerHTML = '';
-            
-            if (email.attachments.length > 0 || email.links.length > 0) {
-                let html = `<div class="text-xs uppercase tracking-widest text-gray-400 mb-3">Attachments &amp; Links in this email</div>`;
-                email.attachments.forEach(att => {
-                    html += `
-                        <div onclick="showAttachmentModal('${att.full}')" class="attachment-card flex items-center gap-3 p-4 rounded-2xl mb-3 cursor-pointer">
-                            <div class="w-9 h-9 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center text-2xl">📎</div>
-                            <div class="flex-1">
-                                <div class="font-medium">${att.display}</div>
-                                <div class="text-xs text-gray-500">PDF • ${Math.floor(Math.random()*800)+120} KB</div>
-                            </div>
-                        </div>
-                    `;
-                });
-                attachSection.innerHTML = html;
-            }
-            
-            const processed = processedEmails[email.id];
-            const actionBar = document.getElementById('action-bar');
-            const banner = document.getElementById('processed-banner');
-            
-            if (processed) {
-                actionBar.classList.add('hidden');
-                banner.classList.remove('hidden');
-                banner.innerHTML = `<i class="fa-solid ${processed.decision === 'keep' ? 'fa-check text-emerald-500' : 'fa-trash text-red-500'}"></i><span class="font-medium">You decided to ${processed.decision.toUpperCase()} this email</span>`;
-            } else {
-                actionBar.classList.remove('hidden');
-                banner.classList.add('hidden');
-            }
-        }
-
-        function closeEmailView() {
-            document.getElementById('email-screen').classList.add('hidden');
-            document.getElementById('inbox-screen').classList.remove('hidden');
-            currentEmail = null;
-        }
-
-        function showSenderModal() {
-            if (!currentEmail) return;
-            const overlay = document.getElementById('sender-modal-overlay');
-            overlay.classList.remove('hidden');
-            overlay.classList.add('flex');
-            
-            document.getElementById('modal-avatar').style.background = 'linear-gradient(135deg, #0078d4, #00b0f0)';
-            document.getElementById('modal-avatar').textContent = currentEmail.senderDisplay[0];
-            document.getElementById('modal-sender-name').textContent = currentEmail.senderDisplay;
-            document.getElementById('modal-full-email').innerHTML = `&lt;${currentEmail.senderEmail}&gt;<br><span class="text-xs text-gray-400">(${currentEmail.isPhishing ? 'Suspicious domain' : 'Legitimate domain'})</span>`;
-        }
-
-        function hideSenderModal() {
-            const overlay = document.getElementById('sender-modal-overlay');
-            overlay.classList.add('hidden');
-            overlay.classList.remove('flex');
-        }
-
-        function showDetailModal(title, htmlContent) {
-            const overlay = document.getElementById('detail-modal-overlay');
-            document.getElementById('detail-modal-title').textContent = title;
-            document.getElementById('detail-modal-content').innerHTML = htmlContent;
-            overlay.classList.remove('hidden');
-            overlay.classList.add('flex');
-        }
-
-        function hideDetailModal() {
-            const overlay = document.getElementById('detail-modal-overlay');
-            overlay.classList.add('hidden');
-            overlay.classList.remove('flex');
-        }
-
-        function showAttachmentModal(fullName) {
-            showDetailModal('Full Attachment Name', `
-                <div class="flex gap-3 items-center bg-gray-50 p-5 rounded-2xl">
-                    <div class="text-4xl">📄</div>
-                    <div>
-                        <div class="font-mono text-base font-medium">${fullName}</div>
-                        <div class="text-xs text-emerald-600 mt-2">✅ This is the real filename (check extension!)</div>
-                    </div>
-                </div>
-                <div class="text-xs mt-6 text-gray-500">Phishers often disguise dangerous files with innocent-looking names.</div>
-            `);
-        }
-
-        function makeDecision(choice) {
-            if (!currentEmail || processedEmails[currentEmail.id]) return;
-            
-            const isCorrect = (choice === 'keep' && !currentEmail.isPhishing) || (choice === 'delete' && currentEmail.isPhishing);
-            
-            processedEmails[currentEmail.id] = { decision: choice, correct: isCorrect };
-            
-            closeEmailView();
-            renderInbox();
-            
-            if (Object.keys(processedEmails).length === 10) {
-                setTimeout(showScoreScreen, 400);
-            }
-        }
-
-        function showScoreScreen() {
-            let correct = 0;
-            Object.values(processedEmails).forEach(p => { if (p.correct) correct++; });
-            
-            const percent = Math.round((correct / 10) * 100);
-            document.getElementById('score-number').textContent = `${correct}/10`;
-            
-            let emoji = '😕', message = '';
-            if (percent >= 90) { emoji = '🏆'; message = 'Outstanding! You have a sharp eye for phishing.'; }
-            else if (percent >= 70) { emoji = '👍'; message = 'Great job! You caught most of them.'; }
-            else if (percent >= 50) { emoji = '😐'; message = 'Not bad. Review the ones you missed and try again.'; }
-            else { emoji = '⚠️'; message = 'Keep practicing! Phishing attacks are getting smarter every day.'; }
-            
-            document.getElementById('score-emoji').textContent = emoji;
-            document.getElementById('score-message').innerHTML = message + `<br><span class="text-xs text-gray-400 mt-6 block">Thailand business email simulation complete.</span>`;
-            
-            document.getElementById('score-screen').classList.remove('hidden');
-        }
-
-        function restartTraining() {
-            startNewSession();
-            document.getElementById('email-screen').classList.add('hidden');
-            document.getElementById('inbox-screen').classList.remove('hidden');
-            document.getElementById('score-screen').classList.add('hidden');
-        }
-
-        function showWelcomeBackModal() {
-            const overlay = document.getElementById('welcome-back-modal-overlay');
-            overlay.classList.remove('hidden');
-            overlay.classList.add('flex');
-        }
-
-        function hideWelcomeBackModal() {
-            const overlay = document.getElementById('welcome-back-modal-overlay');
-            overlay.classList.add('hidden');
-            overlay.classList.remove('flex');
-        }
-
-        function clearSessionProgress() {
-            sessionEmails = [];
-            processedEmails = {};
-            currentEmail = null;
-            document.getElementById('email-list').innerHTML = '';
-            document.getElementById('progress-text').textContent = '0 of 10 completed';
-        }
-
-        function goBackToWelcomeScreen() {
-            hideWelcomeBackModal();
-            hideSenderModal();
-            hideDetailModal();
-            clearSessionProgress();
-            document.getElementById('email-screen').classList.add('hidden');
-            document.getElementById('inbox-screen').classList.add('hidden');
-            document.getElementById('score-screen').classList.add('hidden');
-            document.getElementById('splash-screen').classList.remove('hidden');
-        }
-
-        function startTraining() {
-            startNewSession();
-            document.getElementById('splash-screen').classList.add('hidden');
-            document.getElementById('email-screen').classList.add('hidden');
-            document.getElementById('inbox-screen').classList.remove('hidden');
-            document.getElementById('score-screen').classList.add('hidden');
-        }
-
-        function initializeApp() {
-            // Show the welcome splash first; training starts only after user clicks "start".
-            document.getElementById('splash-screen').classList.remove('hidden');
-            document.getElementById('inbox-screen').classList.add('hidden');
-            document.getElementById('email-screen').classList.add('hidden');
-            document.getElementById('score-screen').classList.add('hidden');
-            
-            document.addEventListener('keydown', function(e) {
-                if (e.key === "Escape") {
-                    const welcomeBackModal = document.getElementById('welcome-back-modal-overlay');
-                    const senderModal = document.getElementById('sender-modal-overlay');
-                    const detailModal = document.getElementById('detail-modal-overlay');
-                    if (!welcomeBackModal.classList.contains('hidden')) hideWelcomeBackModal();
-                    else if (!senderModal.classList.contains('hidden')) hideSenderModal();
-                    else if (!detailModal.classList.contains('hidden')) hideDetailModal();
-                    else if (!document.getElementById('email-screen').classList.contains('hidden')) closeEmailView();
-                }
-            });
-            
-            console.log('%c✅ Phishing Training Simulator FIXED and ready! (20-email pool • random 10 per session)', 'color:#0078d4; font-weight:600');
-        }
-
-        window.onload = initializeApp;
-    </script>
+  <script src="emails.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
